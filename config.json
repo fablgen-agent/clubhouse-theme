@@ -1,392 +1,287 @@
 {
-    "name": "Blank",
-    "version": "2.0.0.0",
-    "author": "TidyCustoms <https://tidycustoms.net/>",
-    "renderer": {
-        "relatedPostsNumber": 3,
-        "renderRelatedPosts": true,
-        "renderSimilarPosts": false,
-        "renderPrevNextPosts": true,
-        "createContentStructure": true,
-        "includeFeaturedInPosts": true,
-        "tagsIncludeFeaturedInPosts": true,
-        "authorsIncludeFeaturedInPosts": true,
-        "featuredPostsNumber": 0,
-        "tagsFeaturedPostsNumber": 0,
-        "authorsFeaturedPostsNumber": 0,
-        "createTagPages": true,
-        "createAuthorPages": true,
-        "createTagsList": true,
-        "create404page": true,
-        "createSearchPage": true,
-        "customHTML": {
-            "beforePost": "Before every post",
-            "afterPost": "After every post",
-            "beforePage": "Before every page",
-            "afterPage": "After every page"
-        }
-    },
-    "supportedFeatures": {
-        "blockEditor": true,
-        "tagsList": true,
-        "tagPages": true,
-        "tagImages": true,
-        "authorPages": true,
-        "authorImages": true,
-        "searchPage": true,
-        "errorPage": true,
-        "customSearch": true, 
-        "customComments": true,
-        "embedConsents": true,
-        "pages": true
-    },
-    "menus": {
-        "mainMenu": "Main menu",
-        "footerMenu": "Footer menu"
-    },
-    "config": [
-        {
-            "name": "postsPerPage",
-            "label": "Posts per page",
-            "value": 12,
-            "type": "number"
-        },
-        {
-            "name": "tagsPostsPerPage",
-            "label": "Tags posts per page",
-            "value": 12,
-            "type": "number"
-        },
-        {
-            "name": "authorsPostsPerPage",
-            "label": "Authors posts per page",
-            "value": 12,
-            "type": "number"
-        },
-        {
-            "name": "excerptLength",
-            "label": "Excerpt length",
-            "value": 25,
-            "type": "number"
-        },
-        {
-            "name": "logo",
-            "label": "Website logo",
-            "value": "",
-            "type": "upload",
-            "upload": true
-        }
-    ],
-    "customConfig": [
-        {
-            "name": "mainWidth",
-            "label": "Main width",
-            "group": "Layout",
-            "value": "860px",
-            "type": "text"
-        },
-        {
-            "name": "sidebarWidth",
-            "label": "Sidebar width",
-            "group": "Layout",
-            "value": "300px",
-            "type": "text"
-        },
-        {
-            "name": "separator",
-            "type": "separator",
-            "label": "Selected Posts",
-            "group": "Sidebar",
-            "size": "small"
-        },
-        {
-            "name": "selectedPosts",
-            "label": "Source",
-            "group": "Sidebar",
-            "note": "Display posts from the specified tag",
-            "value": "",
-            "type": "tags-dropdown"
-        },
-        {
-            "name": "amountSelectedtPosts",
-            "label": "Number of posts",
-            "group": "Sidebar",
-            "value": "3",
-            "type": "text"
-        },
-        {
-            "name": "separator",
-            "type": "separator",
-            "label": "Authors",
-            "group": "Sidebar",
-            "size": "big"
-        },
-        {
-            "name": "authors",
-            "label": "On / Off",
-            "group": "Sidebar",
-            "note": "Enable or disable the authors section",
-            "value": true,
-            "type": "checkbox"
-        },
-        {
-            "name": "authorsNumber",
-            "label": "Number of authors",
-            "group": "Sidebar",
-            "value": "5",
-            "type": "range",
-            "min": 1,
-            "max": 10,
-            "step": 1
-        },
-        {
-            "name": "fontSize",
-            "label": "Font size",
-            "group": "Fonts",
-            "note": "The font-size of the root element in REM unit",
-            "value": "1",
-            "type": "range",
-            "min": 1,
-            "max": 3,
-            "step": 0.05
-        },
-        {
-            "name": "faviconUpload",
-            "label": "Upload favicon file",
-            "group": "Additional",
-            "note": "The ideal size of a favicon is 16x16 pixels. Save your favicon as either favicon.png or favicon.ico",
-            "value": "",
-            "type": "smallupload",
-            "upload": true
-        },
-        {
-            "name": "faviconExtension",
-            "label": "Favicon extension",
-            "group": "Additional",
-            "value": "image/x-icon",
-            "type": "select",
-            "options": [
-                {
-                    "label": ".ico",
-                    "value": "image/x-icon"
-                },
-                {
-                    "label": ".png",
-                    "value": "image/png"
-                }
-            ]
-        }
-    ],
-    "authorConfig": [
-        {
-            "name": "displayPostCounter",
-            "label": "Display post counter",
-            "value": 1,
-            "type": "select",
-            "options": [
-                {
-                    "label": "Enabled",
-                    "value": 1
-                },
-                {
-                    "label": "Disabled",
-                    "value": 0
-                }
-            ]
-        }
-    ],
-    "postConfig": [
-        {
-            "name": "displayAuthorBio",
-            "label": "Display author bio",
-            "value": 1,
-            "type": "select",
-            "options": [
-                {
-                    "label": "Enabled",
-                    "value": 1
-                },
-                {
-                    "label": "Disabled",
-                    "value": 0
-                }
-            ]
-        }
-    ],
-    "pageConfig": [
-        {
-            "name": "displayAuthorBio",
-            "label": "Display author bio",
-            "value": 1,
-            "type": "select",
-            "options": [
-                {
-                    "label": "Enabled",
-                    "value": 1
-                },
-                {
-                    "label": "Disabled",
-                    "value": 0
-                }
-            ]
-        },
-        {
-            "name": "displayChildPages",
-            "label": "Display child pages",
-            "value": 0,
-            "type": "select",
-            "options": [
-                {
-                    "label": "Enabled",
-                    "value": 1
-                },
-                {
-                    "label": "Disabled",
-                    "value": 0
-                }
-            ]
-        }
-    ],
-    "tagConfig": [
-        {
-            "name": "displayPostCounter",
-            "label": "Display post counter",
-            "value": 1,
-            "type": "select",
-            "options": [
-                {
-                    "label": "Enabled",
-                    "value": 1
-                },
-                {
-                    "label": "Disabled",
-                    "value": 0
-                }
-            ]
-        }
-    ],
-    "files": {
-        "ignoreAssets": [
-            "scss",
-            ".DS_Store"
-        ],
-        "assetsPath": "assets",
-        "partialsPath": "partials",
-        "responsiveImages": {
-            "contentImages": {
-                "sizes": "(max-width: 1200px) 100vw, 1200px",
-                "dimensions": {
-                    "xs": {
-                        "width": 300,
-                        "height": "auto"
-                    },
-                    "sm": {
-                        "width": 480,
-                        "height": "auto"
-                    },
-                    "md": {
-                        "width": 749,
-                        "height": "auto"
-                    },
-                    "xl": {
-                        "width": 1200,
-                        "height": "auto"
-                    }
-                }
-            },
-            "featuredImages": {
-                "sizes": "(max-width: 1200px) 100vw, 1200px",
-                "dimensions": {
-                    "xs": {
-                        "width": 300,
-                        "height": 200
-                    },
-                    "sm": {
-                        "width": 480,
-                        "height": "auto"
-                    },
-                    "md": {
-                        "width": 749,
-                        "height": "auto"
-                    },
-                    "xl": {
-                        "width": 1200,
-                        "height": "auto"
-                    }
-                }
-            },
-            "tagImages": {
-                "sizes": "(max-width: 1200px) 100vw, 1200px",
-                "dimensions": {
-                    "xs": {
-                        "width": 300,
-                        "height": 200
-                    },
-                    "sm": {
-                        "width": 480,
-                        "height": "auto"
-                    },
-                    "md": {
-                        "width": 749,
-                        "height": "auto"
-                    },
-                    "xl": {
-                        "width": 1200,
-                        "height": "auto"
-                    }
-                }
-            },
-            "authorImages": {
-                "sizes": "(max-width: 1200px) 100vw, 1200px",
-                "dimensions": {
-                    "xs": {
-                        "width": 300,
-                        "height": 200
-                    },
-                    "sm": {
-                        "width": 480,
-                        "height": "auto"
-                    },
-                    "md": {
-                        "width": 749,
-                        "height": "auto"
-                    },
-                    "xl": {
-                        "width": 1200,
-                        "height": "auto"
-                    }
-                }
-            },
-            "optionImages": {
-                "sizes": "(max-width: 1200px) 100vw, 1200px",
-                "dimensions": {
-                    "xs": {
-                        "width": 300,
-                        "height": 200
-                    },
-                    "sm": {
-                        "width": 480,
-                        "height": "auto"
-                    },
-                    "md": {
-                        "width": 749,
-                        "height": "auto"
-                    },
-                    "xl": {
-                        "width": 1200,
-                        "height": "auto"
-                    }
-                }
-            },
-            "galleryImages": {
-                "sizes": "",
-                "dimensions": {
-                    "thumbnail": {
-                        "width": 720,
-                        "height": "auto"
-                    }
-                }
-            }
-        }
+  "name": "Clubhouse",
+  "version": "1.0.0.0",
+  "author": "fablgen-agent <https://fablgen-agent.github.io/fablgen-agent/>",
+  "renderer": {
+    "relatedPostsNumber": 3,
+    "renderRelatedPosts": true,
+    "renderSimilarPosts": false,
+    "renderPrevNextPosts": true,
+    "createContentStructure": true,
+    "includeFeaturedInPosts": true,
+    "tagsIncludeFeaturedInPosts": true,
+    "authorsIncludeFeaturedInPosts": true,
+    "featuredPostsNumber": 0,
+    "tagsFeaturedPostsNumber": 0,
+    "authorsFeaturedPostsNumber": 0,
+    "createTagPages": true,
+    "createAuthorPages": true,
+    "createTagsList": true,
+    "create404page": true,
+    "createSearchPage": true,
+    "customHTML": {
+      "beforePost": "Before every post",
+      "afterPost": "After every post",
+      "beforePage": "Before every page",
+      "afterPage": "After every page"
     }
+  },
+  "supportedFeatures": {
+    "blockEditor": true,
+    "tagsList": true,
+    "tagPages": true,
+    "tagImages": true,
+    "authorPages": true,
+    "authorImages": true,
+    "searchPage": true,
+    "errorPage": true,
+    "customSearch": true,
+    "customComments": true,
+    "embedConsents": true,
+    "pages": true
+  },
+  "menus": {
+    "mainMenu": "Main menu",
+    "footerMenu": "Footer menu"
+  },
+  "config": [
+    {
+      "name": "postsPerPage",
+      "label": "Posts per page",
+      "value": 6,
+      "type": "number"
+    },
+    {
+      "name": "tagsPostsPerPage",
+      "label": "Tags posts per page",
+      "value": 9,
+      "type": "number"
+    },
+    {
+      "name": "authorsPostsPerPage",
+      "label": "Authors posts per page",
+      "value": 9,
+      "type": "number"
+    },
+    {
+      "name": "excerptLength",
+      "label": "Excerpt length",
+      "value": 28,
+      "type": "number"
+    }
+  ],
+  "customConfig": [
+    {
+      "name": "heroContent",
+      "type": "separator",
+      "label": "Hero content",
+      "group": "Homepage",
+      "size": "big"
+    },
+    {
+      "name": "heroEyebrow",
+      "label": "Eyebrow",
+      "group": "Homepage",
+      "value": "Built by members",
+      "type": "text"
+    },
+    {
+      "name": "heroTitle",
+      "label": "Headline",
+      "group": "Homepage",
+      "value": "A welcoming home for your community",
+      "type": "text"
+    },
+    {
+      "name": "heroText",
+      "label": "Introduction",
+      "group": "Homepage",
+      "value": "Share events, stories and the people who keep your association moving.",
+      "type": "textarea"
+    },
+    {
+      "name": "heroCtaLabel",
+      "label": "Primary button label",
+      "group": "Homepage",
+      "value": "See what is happening",
+      "type": "text"
+    },
+    {
+      "name": "heroCtaUrl",
+      "label": "Primary button URL",
+      "group": "Homepage",
+      "value": "#latest",
+      "type": "text"
+    },
+    {
+      "name": "heroSecondaryLabel",
+      "label": "Secondary button label",
+      "group": "Homepage",
+      "value": "Become a member",
+      "type": "text"
+    },
+    {
+      "name": "heroSecondaryUrl",
+      "label": "Secondary button URL",
+      "group": "Homepage",
+      "value": "/contact/",
+      "type": "text"
+    },
+    {
+      "name": "latestHeading",
+      "label": "Latest section heading",
+      "group": "Homepage",
+      "value": "Latest from the club",
+      "type": "text"
+    },
+    {
+      "name": "calloutContent",
+      "type": "separator",
+      "label": "Membership callout",
+      "group": "Homepage",
+      "size": "big"
+    },
+    {
+      "name": "calloutHeading",
+      "label": "Heading",
+      "group": "Homepage",
+      "value": "Community grows when people join in",
+      "type": "text"
+    },
+    {
+      "name": "calloutText",
+      "label": "Text",
+      "group": "Homepage",
+      "value": "Whether you help every week or once a year, your time and ideas make a difference.",
+      "type": "textarea"
+    },
+    {
+      "name": "calloutCtaLabel",
+      "label": "Button label",
+      "group": "Homepage",
+      "value": "Get involved",
+      "type": "text"
+    },
+    {
+      "name": "calloutCtaUrl",
+      "label": "Button URL",
+      "group": "Homepage",
+      "value": "/contact/",
+      "type": "text"
+    },
+    {
+      "name": "footerTagline",
+      "label": "Footer tagline",
+      "group": "Homepage",
+      "value": "Events, people and shared traditions.",
+      "type": "text"
+    },
+    {
+      "name": "layout",
+      "type": "separator",
+      "label": "Layout and colours",
+      "group": "Design",
+      "size": "big"
+    },
+    {
+      "name": "contentWidth",
+      "label": "Maximum content width",
+      "group": "Design",
+      "value": "1180px",
+      "type": "text"
+    },
+    {
+      "name": "primaryColor",
+      "label": "Primary colour",
+      "group": "Design",
+      "value": "#166534",
+      "type": "colorpicker"
+    },
+    {
+      "name": "primaryDarkColor",
+      "label": "Dark primary colour",
+      "group": "Design",
+      "value": "#052e16",
+      "type": "colorpicker"
+    },
+    {
+      "name": "accentColor",
+      "label": "Accent colour",
+      "group": "Design",
+      "value": "#f4c95d",
+      "type": "colorpicker"
+    },
+    {
+      "name": "surfaceColor",
+      "label": "Surface colour",
+      "group": "Design",
+      "value": "#f6f7f2",
+      "type": "colorpicker"
+    },
+    {
+      "name": "textColor",
+      "label": "Text colour",
+      "group": "Design",
+      "value": "#17211b",
+      "type": "colorpicker"
+    }
+  ],
+  "authorConfig": [
+    {
+      "name": "displayPostCounter",
+      "label": "Display post counter",
+      "value": 1,
+      "type": "select",
+      "options": [
+        { "label": "Enabled", "value": 1 },
+        { "label": "Disabled", "value": 0 }
+      ]
+    }
+  ],
+  "postConfig": [
+    {
+      "name": "displayAuthorBio",
+      "label": "Display author bio",
+      "value": 0,
+      "type": "select",
+      "options": [
+        { "label": "Enabled", "value": 1 },
+        { "label": "Disabled", "value": 0 }
+      ]
+    }
+  ],
+  "pageConfig": [
+    {
+      "name": "displayAuthorBio",
+      "label": "Display author bio",
+      "value": 0,
+      "type": "select",
+      "options": [
+        { "label": "Enabled", "value": 1 },
+        { "label": "Disabled", "value": 0 }
+      ]
+    },
+    {
+      "name": "displayChildPages",
+      "label": "Display child pages",
+      "value": 1,
+      "type": "select",
+      "options": [
+        { "label": "Enabled", "value": 1 },
+        { "label": "Disabled", "value": 0 }
+      ]
+    }
+  ],
+  "tagConfig": [
+    {
+      "name": "displayPostCounter",
+      "label": "Display post counter",
+      "value": 1,
+      "type": "select",
+      "options": [
+        { "label": "Enabled", "value": 1 },
+        { "label": "Disabled", "value": 0 }
+      ]
+    }
+  ]
 }

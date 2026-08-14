@@ -1,22 +1,23 @@
-<footer>
-
-   {{! checks if any menu is assigned to the Footer menu position }}
-   {{#if menus.footerMenu}}
-      {{> menu menus.footerMenu}}
-   {{/if}}
-   {{! /checks if any menu is assigned to the Footer menu position }}
-   
+<footer class="site-footer">
+   <div class="site-footer__inner">
+      <div>
+         <a class="site-footer__brand" href="{{@website.url}}">{{@website.name}}</a>
+         <p>{{@config.custom.footerTagline}}</p>
+      </div>
+      {{#if menus.footerMenu}}
+         <div class="site-footer__nav" aria-label="Footer navigation">
+            {{> menu menus.footerMenu}}
+         </div>
+      {{/if}}
+   </div>
+   <div class="site-footer__meta">
+      <span>&copy; {{@website.name}}</span>
+      <span>Clubhouse theme</span>
+   </div>
 </footer>
 
-<script async src="{{js "scripts.js"}}"></script>
-
-{{! code injection by a Custom HTML tool }}
-   {{{@footerCustomCode}}}
-{{! /code injection by a Custom HTML tool }}
-
-{{! helper for creating footer output with Publii-related tags. Currently used for GDPR cookies popup }}
-   {{{ publiiFooter }}}
-{{! /helper for creating footer output with Publii-related tags. Currently used for GDPR cookies popup }}
-
+<script src="{{js "scripts.js"}}" defer></script>
+{{{@footerCustomCode}}}
+{{{publiiFooter}}}
 </body>
 </html>

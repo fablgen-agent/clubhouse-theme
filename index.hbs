@@ -1,89 +1,84 @@
-{{! Front page; this file renders a front page with a list of the latest posts }}
+{{! Clubhouse front page: an association-friendly hero and latest updates grid. }}
 {{> head}}
 {{> navbar}}
-<main>
-    {{! loop that generates a list of posts }}
-    {{#each posts}}
-        <article>
 
-            {{! featured image }}
-            {{#featuredImage}}
-                {{! checks if an image exists }}
-                {{#if url}}
-                    <figure>
+<main class="home" id="main-content">
+   <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__content">
+         {{#if @config.custom.heroEyebrow}}
+            <p class="eyebrow">{{@config.custom.heroEyebrow}}</p>
+         {{/if}}
+         <h1 id="hero-title">{{@config.custom.heroTitle}}</h1>
+         <p class="hero__intro">{{@config.custom.heroText}}</p>
+         <div class="hero__actions">
+            {{#if @config.custom.heroCtaUrl}}
+               <a class="button button--primary" href="{{@config.custom.heroCtaUrl}}">{{@config.custom.heroCtaLabel}}</a>
+            {{/if}}
+            {{#if @config.custom.heroSecondaryUrl}}
+               <a class="button button--secondary" href="{{@config.custom.heroSecondaryUrl}}">{{@config.custom.heroSecondaryLabel}}</a>
+            {{/if}}
+         </div>
+      </div>
+      <div class="hero__mark" aria-hidden="true">
+         <span></span><span></span><span></span>
+      </div>
+   </section>
+
+   <section class="section" id="latest" aria-labelledby="latest-title">
+      <div class="section__heading">
+         <div>
+            <p class="eyebrow">{{@website.name}}</p>
+            <h2 id="latest-title">{{@config.custom.latestHeading}}</h2>
+         </div>
+      </div>
+
+      <div class="card-grid">
+         {{#each posts}}
+            <article class="card">
+               {{#featuredImage}}
+                  {{#if url}}
+                     <a class="card__image" href="{{../url}}" aria-label="{{../title}}">
                         <img
-                            src="{{url}}"
-                            {{! checks if the Responsive Images option (located in Site Settings -> Website Speed) is enabled  }}
-                            {{#if @config.site.responsiveImages}}
-                                {{responsiveImageAttributes 'featuredImage' srcset sizes}}
-                            {{/if}}
-                            {{! generates a native loading attribute; if the Media Lazy Load option (located in Site Settings -> Website Speed) is disabled, the loading attribute is not generated  }}
-                            {{lazyload "lazy"}}
-                            height="{{height}}"
-                            width="{{width}}"
-                            alt="{{alt}}">
+                           src="{{url}}"
+                           {{#if @config.site.responsiveImages}}
+                              {{responsiveImageAttributes 'featuredImage' srcset sizes}}
+                           {{/if}}
+                           {{lazyload "lazy"}}
+                           height="{{height}}"
+                           width="{{width}}"
+                           alt="{{alt}}">
+                     </a>
+                  {{/if}}
+               {{/featuredImage}}
+               <div class="card__body">
+                  <div class="card__meta">
+                     <time datetime="{{date createdAt 'YYYY-MM-DD'}}">{{date createdAt}}</time>
+                     {{#if mainTag}}<a href="{{mainTag.url}}">{{mainTag.name}}</a>{{/if}}
+                  </div>
+                  <h3><a href="{{url}}">{{title}}</a></h3>
+                  {{#if hasCustomExcerpt}}
+                     <div class="card__excerpt">{{{excerpt}}}</div>
+                  {{else}}
+                     <p class="card__excerpt">{{{excerpt}}}</p>
+                  {{/if}}
+                  <a class="card__link" href="{{url}}">Read update <span aria-hidden="true">&rarr;</span></a>
+               </div>
+            </article>
+         {{/each}}
+      </div>
+   </section>
 
-                            {{! checks if a caption and credits exist  }}
-                            {{#checkIfAny caption credits}}
-                                <figcaption>
-                                    {{caption}}
-                                    {{credits}}
-                                </figcaption>                      
-                            {{/checkIfAny}}
-                            {{! /checks if a caption and credits exist  }}
-
-                     </figure>
-                {{/if}}
-                {{! /checks if an image exists }}
-            {{/featuredImage}}
-            {{! /featured image }}
-
-            {{! post title }}
-            <h2>
-                <a href="{{url}}">{{title}}</a>
-            </h2>
-            {{! /post title }}
-
-            {{! post creation date }}
-            <time datetime="{{date createdAt 'YYYY-MM-DDTHH:mm'}}">
-                {{date createdAt}}
-            </time>
-            {{! /post creation date }}
-
-            {{! post author }}
-            {{#author}}
-                <img 
-                    src="{{avatarImage.url}}" 
-                    {{lazyload "lazy"}} 
-                    alt="{{avatarImage.alt}}" 
-                    height="{{avatarImage.height}}"  
-                    width="{{avatarImage.width}}">
-                <a href="{{url}}">{{name}}</a>
-            {{/author}}
-            {{! /post author }}
-
-            {{! main tag - if no main tag is selected, then the first tag in the list of all tags will be used }}
-            {{#if mainTag}}
-                <a href="{{mainTag.url}}">{{mainTag.name}}</a>
-            {{/if}}
-            {{! /main tag }}
-
-            {{! post excerpt - the Custom excerpt is generated when the Read More button is used when editing a post }}
-            {{#if hasCustomExcerpt}}
-                {{{ excerpt }}}
-            {{else}}
-                <p>{{{ excerpt }}}</p>
-            {{/if}}
-            {{! /post excerpt }}
-
-        </article>
-    {{/each}}
-    {{! /loop that generates list of posts }}
-    
+   <section class="community-callout" aria-labelledby="community-title">
+      <div>
+         <p class="eyebrow">Everyone has a place</p>
+         <h2 id="community-title">{{@config.custom.calloutHeading}}</h2>
+         <p>{{@config.custom.calloutText}}</p>
+      </div>
+      {{#if @config.custom.calloutCtaUrl}}
+         <a class="button button--light" href="{{@config.custom.calloutCtaUrl}}">{{@config.custom.calloutCtaLabel}}</a>
+      {{/if}}
+   </section>
 </main>
-<aside>
-    {{> sidebar}}
-</aside>
 
 {{> pagination}}
 {{> footer}}

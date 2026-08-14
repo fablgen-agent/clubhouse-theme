@@ -1,11 +1,9 @@
 # Changelog
 
-All notable changes to this project will be documented in this file.
+## 1.0.0.0 — 2026-08-14
 
-
-## [1.5.0.0] - 2023-04-09
-
-### Added
-- support for tagOptions
-- support for authorOptions
-- support for WYSIWYG for author/tag description fields
+- Added configurable association-focused hero and membership callout.
+- Added responsive update cards and navigation.
+- Added configurable layout and colour tokens.
+- Preserved Publii pages, tags, authors, search, comments, and GDPR support from the Blank theme base.
+- Added keyboard skip navigation and reduced-motion handling.

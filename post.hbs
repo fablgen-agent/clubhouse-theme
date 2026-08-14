@@ -1,7 +1,7 @@
 {{! Post page; this file renders a single post and loads all the content}}
 {{> head}}
 {{> navbar}}
-<main>
+<main id="main-content">
 
    {{! injects code via a Custom HTML tool - as defined in the config.json file in the "renderer" section }}
    {{#if @customHTML.beforePost}}

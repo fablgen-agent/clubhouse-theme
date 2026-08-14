@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clubhouse theme demo</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    .demo-one { background: linear-gradient(135deg, #f4c95d, #166534); }
+    .demo-two { background: linear-gradient(135deg, #dceee0, #3f8457); }
+    .demo-three { background: linear-gradient(135deg, #bad8c2, #052e16); }
+    .card__image::after { color: #fff; content: "Community photo"; display: grid; font-weight: 800; height: 100%; letter-spacing: .06em; place-items: center; text-transform: uppercase; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="site-header__inner">
+      <a class="brand" href="#" aria-label="Northbridge Club home"><span class="brand__badge" aria-hidden="true"></span><span class="brand__name">Northbridge Club</span></a>
+      <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-navigation"><span class="menu-toggle__label">Menu</span><span class="menu-toggle__icon" aria-hidden="true"></span></button>
+      <div class="site-navigation" id="site-navigation"><nav><ul class="menu"><li class="active"><a href="#">Home</a></li><li><a href="#latest">Events</a></li><li><a href="#">Our groups</a></li><li><a href="#">About</a></li><li><a href="#">Contact</a></li></ul></nav></div>
+    </div>
+  </header>
+
+  <main class="home" id="main-content">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__content">
+        <p class="eyebrow">Built by members</p>
+        <h1 id="hero-title">A welcoming home for your community</h1>
+        <p class="hero__intro">Share events, stories and the people who keep your association moving.</p>
+        <div class="hero__actions"><a class="button button--primary" href="#latest">See what is happening</a><a class="button button--secondary" href="#">Become a member</a></div>
+      </div>
+      <div class="hero__mark" aria-hidden="true"><span></span><span></span><span></span></div>
+    </section>
+
+    <section class="section" id="latest" aria-labelledby="latest-title">
+      <div class="section__heading"><div><p class="eyebrow">Northbridge Club</p><h2 id="latest-title">Latest from the club</h2></div></div>
+      <div class="card-grid">
+        <article class="card"><a class="card__image demo-one" href="#" aria-label="Summer gathering"></a><div class="card__body"><div class="card__meta"><time datetime="2026-08-24">24 August</time><a href="#">Events</a></div><h3><a href="#">Summer gathering on the green</a></h3><p class="card__excerpt">Food, music and activities for neighbours of every age.</p><a class="card__link" href="#">Read update <span aria-hidden="true">&rarr;</span></a></div></article>
+        <article class="card"><a class="card__image demo-two" href="#" aria-label="Volunteer morning"></a><div class="card__body"><div class="card__meta"><time datetime="2026-09-03">3 September</time><a href="#">Members</a></div><h3><a href="#">Volunteer morning</a></h3><p class="card__excerpt">Help prepare the hall and meet the people behind the programme.</p><a class="card__link" href="#">Read update <span aria-hidden="true">&rarr;</span></a></div></article>
+        <article class="card"><a class="card__image demo-three" href="#" aria-label="New season"></a><div class="card__body"><div class="card__meta"><time datetime="2026-09-12">12 September</time><a href="#">News</a></div><h3><a href="#">A new season begins</a></h3><p class="card__excerpt">See the groups, dates and new activities planned for this year.</p><a class="card__link" href="#">Read update <span aria-hidden="true">&rarr;</span></a></div></article>
+      </div>
+    </section>
+
+    <section class="community-callout" aria-labelledby="community-title"><div><p class="eyebrow">Everyone has a place</p><h2 id="community-title">Community grows when people join in</h2><p>Whether you help every week or once a year, your time and ideas make a difference.</p></div><a class="button button--light" href="#">Get involved</a></section>
+  </main>
+
+  <footer class="site-footer"><div class="site-footer__inner"><div><a class="site-footer__brand" href="#">Northbridge Club</a><p>Events, people and shared traditions.</p></div><div class="site-footer__nav"><ul class="menu"><li><a href="#">About</a></li><li><a href="#">Contact</a></li><li><a href="#">Privacy</a></li></ul></div></div><div class="site-footer__meta"><span>&copy; Northbridge Club</span><span>Clubhouse theme</span></div></footer>
+  <script src="../assets/js/scripts.js"></script>
+</body>
+</html>

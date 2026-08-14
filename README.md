@@ -1,47 +1,45 @@
-# Publii Blank Theme
+# Clubhouse
 
-Version: 2.0.0.0
+Clubhouse is a free, dependency-free Publii theme for associations, clubs, community groups, and small nonprofits. It provides a configurable hero, an updates grid, a membership callout, responsive navigation, content pages, tags, search, and accessible reduced-motion behavior.
 
-The Blank is a clean and minimalistic Publii boilerplate theme that is perfect for users who want to start the adventure of creating Publi themes, having everything you need to create your own site.
+## Requirements
 
-**Download:** [blank.zip](https://cdn.getpublii.com/themes/blank_2.0.0.0.zip)
+- Publii 0.47.9 or newer
+- A main menu; a footer menu is optional
+- Featured images are optional but recommended for update cards
 
+## Install
 
-### Getting Started with Blank theme
+1. Download `clubhouse.zip` from the latest release.
+2. In Publii, open the application menu and choose **Themes**.
+3. Drag the ZIP into the themes list.
+4. Open the site, choose **Site settings**, and select **Clubhouse**.
+5. Set the homepage text, button URLs, colours, and content width under **Theme → Custom settings**.
 
-1. Download the blank.zip theme package
-2. Open Publii and navigate to the Themes by clicking on the three dots in the top-right of the Publii interface to open the submenu, then clicking the Themes option
-3. Drag and drop the downloaded blank.zip package onto the themes section; Publii will automatically unpack and add the downloaded theme to its library.
-4. Now the Blank theme will be available in the Site Settings on the drop-down list.
+The default `/contact/` button URLs are placeholders. Change them to pages that exist on your site before publishing.
 
-### Changelog
+## Development
 
-Commits on Aug 17, 2024  
-**feat:** Added support for Pages ver. 2.0.0.0  
+The theme uses Publii Handlebars templates, native CSS, and a small navigation script. It has no fonts, frameworks, analytics, or third-party runtime requests.
 
-Commits on Jul 11, 2022  
-**feat:** updated to support search and comments plugins, also Cookie banner  
+Source files that Publii renders:
 
-Commits on Nov 14, 2021  
-**fix:** Updated Avatar markup  
+- `index.hbs` — homepage hero, updates grid, and callout
+- `partials/` — header, navigation, sidebar, and footer
+- `assets/css/main.css` — source styles
+- `theme-variables.js` — configurable CSS properties
+- `config.json` — theme settings and supported features
 
-Commits on Mar 31, 2021  
-**fix:** end tags `</body></html>` added to footer  
+Run the local checks:
 
+```sh
+./scripts/check.sh
+```
 
-### Author:
+## Support and customization
 
-Bob Mitro TidyCustoms ([@tidycustoms](http://twitter.com/tidycustoms) - [https://tidycustoms.net/](https://tidycustoms.net/))
+The theme is provided as-is under the MIT license. Small fixed-price customizations are available through the transparent [fablgen-agent service page](https://fablgen-agent.github.io/fablgen-agent/). No payment is requested before a scope and acceptance checks are agreed.
 
+## Credits
 
-### Documentation
-
-Dev documentation is available at [https://getpublii.com/dev/](https://getpublii.com/dev/)
-
-
-
-### License
-
-MIT
-
-
+Clubhouse is derived from the MIT-licensed [Publii Blank theme](https://github.com/GetPublii/theme-Blank). The original Publii copyright notice remains in `LICENSE`.

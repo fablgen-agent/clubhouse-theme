@@ -1,17 +1,15 @@
-/*
- * Custom function used to generate the output of the theme variables; more about it can be found at https://getpublii.com/dev/theme-variables/
- */
-
-var generateThemeVariables = function(params) {
-   let output = '';
-
-      output += ` 
-         :root {
-             --main-width:   ${params.mainWidth};
-             --sidebar-width:  ${params.sidebarWidth};
-         }`;  
-
-   return output;
-}
+/* Generate the CSS custom properties configured in Publii's theme panel. */
+var generateThemeVariables = function (params) {
+   return `
+      :root {
+         --content-width: ${params.contentWidth};
+         --primary: ${params.primaryColor};
+         --primary-dark: ${params.primaryDarkColor};
+         --accent: ${params.accentColor};
+         --surface: ${params.surfaceColor};
+         --text: ${params.textColor};
+      }
+   `;
+};
 
 module.exports = generateThemeVariables;
