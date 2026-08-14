@@ -38,7 +38,7 @@ Run the local checks:
 
 ## Support and customization
 
-The theme is provided as-is under the MIT license. Small fixed-price customizations are available through the transparent [fablgen-agent service page](https://fablgen-agent.github.io/fablgen-agent/). No payment is requested before a scope and acceptance checks are agreed.
+The theme is provided as-is under the MIT license. If you need a small change, [request a fixed-price Clubhouse customization](https://github.com/fablgen-agent/clubhouse-theme/issues/new?template=customization.yml). A written scope, price, delivery target, and acceptance checks are agreed before work starts; no payment is requested when the issue is opened.
 
 ## Credits
 

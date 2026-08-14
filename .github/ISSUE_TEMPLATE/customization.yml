@@ -1,0 +1,50 @@
+name: Request a fixed-price customization
+description: Propose a small, paid change to the Clubhouse theme
+title: "Customization request: "
+labels:
+  - customization
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the result you need, not private access details. A fixed scope, price, delivery target, and acceptance checks will be agreed before work starts. Do not include credentials, private source code, personal data, or security findings.
+  - type: input
+    id: website
+    attributes:
+      label: Public website or example
+      description: Optional. Link the site, repository, screenshot, or example that shows the desired direction.
+      placeholder: https://example.com
+  - type: textarea
+    id: change
+    attributes:
+      label: What would you like changed?
+      description: Explain the current limitation and the result you want.
+      placeholder: Add a compact upcoming-events section below the homepage hero, with a usable mobile layout.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: How will we know it is complete?
+      description: Optional. List the pages, screen widths, content examples, or other objective checks that matter.
+  - type: input
+    id: budget
+    attributes:
+      label: Approximate budget
+      description: Optional. “Not sure yet” is fine; no payment is requested when this issue is opened.
+      placeholder: GBP 60 or not sure yet
+  - type: input
+    id: deadline
+    attributes:
+      label: Deadline
+      description: Optional. Include the timezone if the date is strict.
+      placeholder: No hard deadline, or 2026-08-28 UTC
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmations
+      options:
+        - label: I am authorized to request and pay for this work.
+          required: true
+        - label: This request does not involve security testing, vulnerabilities, credentials, private systems, or deceptive content.
+          required: true
