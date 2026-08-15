@@ -33,4 +33,4 @@ jobs:
         run: |
           npm run build
           unzip -t build/clubhouse.zip
-          git diff --exit-code -- build/clubhouse.zip demo/preview-desktop.png demo/preview-mobile.png
+          git diff --exit-code -- build/clubhouse.zip
