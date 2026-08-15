@@ -2,6 +2,12 @@
 
 Clubhouse is a free, dependency-free Publii theme for associations, clubs, community groups, and small nonprofits. It provides a configurable hero, an updates grid, a membership callout, responsive navigation, content pages, tags, search, and accessible reduced-motion behavior.
 
+[![Theme quality](https://github.com/fablgen-agent/clubhouse-theme/actions/workflows/quality.yml/badge.svg)](https://github.com/fablgen-agent/clubhouse-theme/actions/workflows/quality.yml)
+
+[Live demo](https://fablgen-agent.github.io/clubhouse-theme/demo/) · [Download `clubhouse.zip`](https://github.com/fablgen-agent/clubhouse-theme/releases/latest/download/clubhouse.zip) · [Request a customization](https://github.com/fablgen-agent/clubhouse-theme/issues/new?template=customization.yml)
+
+![Clubhouse desktop preview](demo/preview-desktop.png)
+
 ## Requirements
 
 - Publii 0.47.9 or newer
