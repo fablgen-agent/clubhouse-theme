@@ -1,0 +1,36 @@
+name: Theme quality
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: clubhouse-quality-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Check templates and scripts
+        run: npm run check
+      - name: Check responsive rendering and WCAG A/AA
+        run: npm run test:visual
+      - name: Build and verify the installable theme
+        run: |
+          npm run build
+          unzip -t build/clubhouse.zip
+          git diff --exit-code -- build/clubhouse.zip demo/preview-desktop.png demo/preview-mobile.png
