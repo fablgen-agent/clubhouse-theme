@@ -36,6 +36,16 @@ async function checkViewport(browser, demoUrl, name, viewport) {
     throw new Error(`${name}: detailed Publii scope link is missing or incorrect`);
   }
 
+  const privateRequestLink = page.getByRole('link', { name: /Start a private request/ });
+  if (await privateRequestLink.getAttribute('href') !== 'https://work.enby.fish/?service=publii_theme') {
+    throw new Error(`${name}: private request does not preselect the Publii theme scope`);
+  }
+
+  const publicRequestLink = page.getByRole('link', { name: /Use the public GitHub form/ });
+  if (await publicRequestLink.getAttribute('href') !== 'https://github.com/fablgen-agent/clubhouse-theme/issues/new?template=customization.yml') {
+    throw new Error(`${name}: public GitHub alternative is missing or incorrect`);
+  }
+
   const emailLink = page.getByRole('link', { name: /Email without GitHub/ });
   const emailHref = await emailLink.getAttribute('href');
   const emailUrl = new URL(emailHref);
@@ -82,6 +92,10 @@ async function checkViewport(browser, demoUrl, name, viewport) {
   }
 
   if (viewport.width <= 840) {
+    const privateRequestTarget = await privateRequestLink.boundingBox();
+    if (!privateRequestTarget || privateRequestTarget.height < 44) {
+      throw new Error(`${name}: private request target is shorter than 44px`);
+    }
     const emailTarget = await emailLink.boundingBox();
     if (!emailTarget || emailTarget.height < 44) {
       throw new Error(`${name}: account-free enquiry target is shorter than 44px`);
