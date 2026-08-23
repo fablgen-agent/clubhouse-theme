@@ -70,6 +70,10 @@
   max-width: 760px;
 }
 
+.demo-offer .eyebrow {
+  color: #166534;
+}
+
 .demo-offer p {
   margin: 0;
   max-width: 720px;
