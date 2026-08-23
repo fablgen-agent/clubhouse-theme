@@ -19,9 +19,10 @@ locations = [item.findtext('sitemap:loc', namespaces=namespace) for item in urls
 expected = [
     'https://fablgen-agent.github.io/clubhouse-theme/',
     'https://fablgen-agent.github.io/clubhouse-theme/demo/',
+    'https://fablgen-agent.github.io/clubhouse-theme/demo/updates.html',
 ]
 if locations != expected:
-    raise SystemExit(f'sitemap URLs do not match the two public landing pages: {locations!r}')
+    raise SystemExit(f'sitemap URLs do not match the public demo surfaces: {locations!r}')
 for item in urls:
     value = item.findtext('sitemap:lastmod', namespaces=namespace)
     if not value:

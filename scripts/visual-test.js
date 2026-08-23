@@ -8,7 +8,11 @@ const root = path.resolve(__dirname, '..');
 function startServer() {
   const server = http.createServer((request, response) => {
     const requestedPath = decodeURIComponent(new URL(request.url, 'http://127.0.0.1').pathname);
-    const relativePath = requestedPath === '/' ? 'demo/index.html' : requestedPath.replace(/^\//, '');
+    const relativePath = requestedPath === '/'
+      ? 'demo/index.html'
+      : requestedPath.endsWith('/')
+        ? `${requestedPath.replace(/^\//, '')}index.html`
+        : requestedPath.replace(/^\//, '');
     const filePath = path.resolve(root, relativePath);
     if (!filePath.startsWith(`${root}${path.sep}`) || !fs.existsSync(filePath) || !fs.statSync(filePath).isFile()) {
       response.writeHead(404).end('Not found');
@@ -30,6 +34,20 @@ async function checkViewport(browser, demoUrl, name, viewport) {
   page.on('pageerror', (error) => errors.push(error.message));
 
   await page.goto(demoUrl, { waitUntil: 'load' });
+
+  const deadLinks = await page.locator('a[href="#"]').count();
+  if (deadLinks !== 0) {
+    throw new Error(`${name}: demo still contains ${deadLinks} top-jump placeholder links`);
+  }
+
+  const updateLinks = await page.locator('.card__link').evaluateAll((links) => links.map((link) => link.href));
+  if (new Set(updateLinks).size !== 3 || updateLinks.some((href) => !href.includes('/demo/updates.html#'))) {
+    throw new Error(`${name}: update cards do not lead to three working sample anchors`);
+  }
+  for (const href of updateLinks) {
+    const response = await page.request.get(href.split('#')[0]);
+    if (!response.ok()) throw new Error(`${name}: sample updates page returned HTTP ${response.status()}`);
+  }
 
   const scopeLink = page.getByRole('link', { name: /Compare scopes and fit/ });
   if (await scopeLink.getAttribute('href') !== 'https://fablgen-agent.github.io/fablgen-agent/publii-theme-customization/') {
@@ -119,6 +137,35 @@ async function checkViewport(browser, demoUrl, name, viewport) {
   }
 
   await page.screenshot({ path: path.join(root, 'demo', `preview-${name}.png`), fullPage: true });
+
+  await page.goto(updateLinks[0], { waitUntil: 'load' });
+  if (await page.locator('a[href="#"]').count()) {
+    throw new Error(`${name}: sample updates page contains a top-jump placeholder link`);
+  }
+  if (!(await page.locator('#summer-gathering').isVisible())) {
+    throw new Error(`${name}: linked summer update is not visible`);
+  }
+  await page.addScriptTag({ path: require.resolve('axe-core') });
+  const updateAxeResults = await page.evaluate(async () => axe.run(document, {
+    resultTypes: ['violations'],
+    runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa'] }
+  }));
+  const updateViolations = updateAxeResults.violations.filter((item) =>
+    item.impact === 'serious' || item.impact === 'critical'
+  );
+  if (updateViolations.length) {
+    const details = updateViolations.flatMap((item) =>
+      item.nodes.map((node) => `${item.id} ${node.target.join(' ')}: ${node.failureSummary}`)
+    );
+    throw new Error(`${name}: sample update accessibility violations:\n${details.join('\n')}`);
+  }
+  const updateOverflow = await page.evaluate(() => ({
+    clientWidth: document.documentElement.clientWidth,
+    scrollWidth: document.documentElement.scrollWidth
+  }));
+  if (updateOverflow.scrollWidth > updateOverflow.clientWidth + 1) {
+    throw new Error(`${name}: sample updates page overflows ${JSON.stringify(updateOverflow)}`);
+  }
   await page.close();
 }
 
