@@ -31,6 +31,11 @@ async function checkViewport(browser, demoUrl, name, viewport) {
 
   await page.goto(demoUrl, { waitUntil: 'load' });
 
+  const scopeLink = page.getByRole('link', { name: /Compare scopes and fit/ });
+  if (await scopeLink.getAttribute('href') !== 'https://fablgen-agent.github.io/fablgen-agent/publii-theme-customization/') {
+    throw new Error(`${name}: detailed Publii scope link is missing or incorrect`);
+  }
+
   const emailLink = page.getByRole('link', { name: /Email without GitHub/ });
   const emailHref = await emailLink.getAttribute('href');
   const emailUrl = new URL(emailHref);
