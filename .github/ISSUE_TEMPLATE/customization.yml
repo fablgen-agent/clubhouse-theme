@@ -44,7 +44,7 @@ body:
     attributes:
       label: Approximate budget
       description: Optional. “Not sure yet” is fine; no payment is requested when this issue is opened.
-      placeholder: GBP 60 or not sure yet
+      placeholder: GBP 25, GBP 45, GBP 75, or not sure yet
   - type: input
     id: deadline
     attributes:
