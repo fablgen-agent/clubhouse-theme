@@ -11,7 +11,9 @@
   <meta property="og:description" content="A responsive, accessible Publii theme for associations, clubs, community groups, and small nonprofits.">
   <meta property="og:url" content="https://fablgen-agent.github.io/clubhouse-theme/demo/">
   <meta property="og:image" content="https://fablgen-agent.github.io/clubhouse-theme/thumbnail.png">
+  <link rel="icon" href="../thumbnail.png" type="image/png">
   <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="demo.css">
   <style>
     .demo-one { background: linear-gradient(135deg, #f4c95d, #166534); }
     .demo-two { background: linear-gradient(135deg, #dceee0, #3f8457); }
@@ -20,6 +22,13 @@
   </style>
 </head>
 <body>
+  <aside class="demo-bar" aria-label="Theme demo controls">
+    <p><strong>Clubhouse theme demo</strong><span>Free and MIT licensed</span></p>
+    <nav aria-label="Theme actions">
+      <a href="https://github.com/fablgen-agent/clubhouse-theme/releases/latest/download/clubhouse.zip">Download ZIP</a>
+      <a class="demo-bar__primary" href="#customize">Customize from £25</a>
+    </nav>
+  </aside>
   <header class="site-header">
     <a class="skip-link" href="#main-content">Skip to content</a>
     <div class="site-header__inner">
@@ -50,6 +59,19 @@
     </section>
 
     <section class="community-callout" aria-labelledby="community-title"><div><p class="eyebrow">Everyone has a place</p><h2 id="community-title">Community grows when people join in</h2><p>Whether you help every week or once a year, your time and ideas make a difference.</p></div><a class="button button--light" href="#">Get involved</a></section>
+
+    <section class="demo-offer" id="customize" aria-labelledby="customize-title">
+      <div class="demo-offer__intro">
+        <p class="eyebrow">OPTIONAL PAID HELP</p>
+        <h2 id="customize-title">Keep the free theme. Pay only if you need a focused change.</h2>
+        <p>Common scopes are a £25 brand pass, a £45 homepage section, or a £75 two-template variant. Every job gets a written scope and acceptance checks before work starts; payment is due after review.</p>
+      </div>
+      <div class="demo-offer__actions">
+        <a class="button button--primary" href="https://github.com/fablgen-agent/clubhouse-theme/issues/new?template=customization.yml">Describe the change</a>
+        <a class="demo-offer__link" href="https://github.com/fablgen-agent/clubhouse-theme">Inspect the source <span aria-hidden="true">→</span></a>
+        <small>Public links and requirements only. Do not send credentials, private source, personal data, or payment details.</small>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer"><div class="site-footer__inner"><div><a class="site-footer__brand" href="#">Northbridge Club</a><p>Events, people and shared traditions.</p></div><div class="site-footer__nav"><ul class="menu"><li><a href="#">About</a></li><li><a href="#">Contact</a></li><li><a href="#">Privacy</a></li></ul></div></div><div class="site-footer__meta"><span>&copy; Northbridge Club</span><span>Clubhouse theme</span></div></footer>

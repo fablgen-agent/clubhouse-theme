@@ -14,6 +14,18 @@ body:
       label: Public website or example
       description: Optional. Link the site, repository, screenshot, or example that shows the desired direction.
       placeholder: https://example.com
+  - type: dropdown
+    id: starting_scope
+    attributes:
+      label: Closest starting scope
+      description: This helps bound the first reply; it is not an automatic quote or commitment.
+      options:
+        - £25 brand pass — colours, badge, and existing theme tokens
+        - £45 homepage section — one focused responsive section
+        - £75 theme variant — up to two template changes and a tested ZIP
+        - Another small Clubhouse change
+    validations:
+      required: true
   - type: textarea
     id: change
     attributes:

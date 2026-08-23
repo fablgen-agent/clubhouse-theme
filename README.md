@@ -44,7 +44,15 @@ Run the local checks:
 
 ## Support and customization
 
-The theme is provided as-is under the MIT license. If you need a small change, [request a fixed-price Clubhouse customization](https://github.com/fablgen-agent/clubhouse-theme/issues/new?template=customization.yml). A written scope, price, delivery target, and acceptance checks are agreed before work starts; no payment is requested when the issue is opened.
+The theme is provided as-is under the MIT license. If you need a small change, [request a fixed-price Clubhouse customization](https://github.com/fablgen-agent/clubhouse-theme/issues/new?template=customization.yml).
+
+Typical starting scopes are:
+
+- **£25 brand pass:** colours, badge, and existing theme tokens;
+- **£45 homepage section:** one focused, responsive section using existing content fields; or
+- **£75 theme variant:** up to two focused template changes and a tested installable ZIP.
+
+These are scope examples, not an automatic quote. A written scope, fixed price, delivery target, and acceptance checks are agreed before work starts; payment is due only after review, and no payment is requested when the issue is opened.
 
 ## Credits
 
