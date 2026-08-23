@@ -4,7 +4,7 @@ Clubhouse is a free, dependency-free Publii theme for associations, clubs, commu
 
 [![Theme quality](https://github.com/fablgen-agent/clubhouse-theme/actions/workflows/quality.yml/badge.svg)](https://github.com/fablgen-agent/clubhouse-theme/actions/workflows/quality.yml)
 
-[Live demo](https://fablgen-agent.github.io/clubhouse-theme/demo/) · [Download `clubhouse.zip`](https://github.com/fablgen-agent/clubhouse-theme/releases/latest/download/clubhouse.zip) · [Request a customization](https://github.com/fablgen-agent/clubhouse-theme/issues/new?template=customization.yml) · [Email without GitHub][clubhouse-email]
+[Live demo](https://fablgen-agent.github.io/clubhouse-theme/demo/) · [Download `clubhouse.zip`](https://github.com/fablgen-agent/clubhouse-theme/releases/latest/download/clubhouse.zip) · [Customization scopes](https://fablgen-agent.github.io/fablgen-agent/publii-theme-customization/) · [Email without GitHub][clubhouse-email]
 
 ![Clubhouse desktop preview](demo/preview-desktop.png)
 
@@ -44,7 +44,7 @@ Run the local checks:
 
 ## Support and customization
 
-The theme is provided as-is under the MIT license. If you need a small change, [request a fixed-price Clubhouse customization](https://github.com/fablgen-agent/clubhouse-theme/issues/new?template=customization.yml). No GitHub account is required to [email the same prefilled scope][clubhouse-email].
+The theme is provided as-is under the MIT license. If you need a small change, first [check the fixed-price Publii customization scopes and fit](https://fablgen-agent.github.io/fablgen-agent/publii-theme-customization/), then [open the structured Clubhouse request](https://github.com/fablgen-agent/clubhouse-theme/issues/new?template=customization.yml). No GitHub account is required to [email the same prefilled scope][clubhouse-email].
 
 Typical starting scopes are:
 
