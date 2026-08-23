@@ -31,6 +31,28 @@ async function checkViewport(browser, demoUrl, name, viewport) {
 
   await page.goto(demoUrl, { waitUntil: 'load' });
 
+  const emailLink = page.getByRole('link', { name: /Email without GitHub/ });
+  const emailHref = await emailLink.getAttribute('href');
+  const emailUrl = new URL(emailHref);
+  const expectedBodyFields = [
+    'Public site or example:',
+    'Closest starting scope',
+    'Change wanted:',
+    'Acceptance checks:',
+    'Timing:',
+    'Do not include credentials, private source, personal data, or payment details.'
+  ];
+  if (emailUrl.protocol !== 'mailto:' || emailUrl.pathname !== 'accounts@enby.fish') {
+    throw new Error(`${name}: account-free enquiry does not target the dedicated mailbox`);
+  }
+  if (emailUrl.searchParams.get('subject') !== 'Clubhouse fixed-price customization request') {
+    throw new Error(`${name}: account-free enquiry subject is incomplete`);
+  }
+  const emailBody = emailUrl.searchParams.get('body') || '';
+  if (expectedBodyFields.some((field) => !emailBody.includes(field))) {
+    throw new Error(`${name}: account-free enquiry body is missing a required scope or privacy field`);
+  }
+
   const overflow = await page.evaluate(() => ({
     clientWidth: document.documentElement.clientWidth,
     scrollWidth: document.documentElement.scrollWidth
@@ -55,6 +77,10 @@ async function checkViewport(browser, demoUrl, name, viewport) {
   }
 
   if (viewport.width <= 840) {
+    const emailTarget = await emailLink.boundingBox();
+    if (!emailTarget || emailTarget.height < 44) {
+      throw new Error(`${name}: account-free enquiry target is shorter than 44px`);
+    }
     const toggle = page.locator('.menu-toggle');
     await toggle.click();
     if (await toggle.getAttribute('aria-expanded') !== 'true') {
