@@ -98,6 +98,10 @@
   line-height: 1.5;
 }
 
+.demo-updates .eyebrow {
+  color: #166534;
+}
+
 @media (max-width: 760px) {
   .demo-bar,
   .demo-bar nav {
